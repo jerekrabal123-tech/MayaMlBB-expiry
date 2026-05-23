@@ -1,7 +1,7 @@
 --------------------------------------------------  
 -- KAMETHOD CLOUD EXPIRY CHECK  
 --------------------------------------------------  
-local EXPIRY_URL = "https://kamethodmod.vercel.app/expiry.txt"
+local EXPIRY_URL = "https://raw.githubusercontent.com/jerekrabal123-tech/MayaMlBB-expiry/e1ed8dd689a2a0b9c6ecb9054bc8085841186fcb/MayaMLBB-expiry"
 
 local function checkExpiry(url)  
 local res = gg.makeRequest(url)  
