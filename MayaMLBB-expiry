@@ -1,0 +1,432 @@
+--------------------------------------------------  
+-- KAMETHOD CLOUD EXPIRY CHECK  
+--------------------------------------------------  
+local EXPIRY_URL = "https://kamethodmod.vercel.app/expiry.txt"
+
+local function checkExpiry(url)  
+local res = gg.makeRequest(url)  
+if res and res.content then  
+local remoteDate = res.content:gsub("%s+", "")  
+local currentDate = os.date("%Y%m%d")
+
+if currentDate > remoteDate then  
+gg.alert("⚠ SCRIPT EXPIRED!  
+Ends: " .. remoteDate .. "
+
+Contact WDEVINE for the latest version.")  
+os.exit()  
+end  
+return true  
+end  
+gg.alert("📡 Connection Error!  
+Check your internet to verify license.")  
+os.exit()  
+end
+
+checkExpiry(EXPIRY_URL)
+
+--------------------------------------------------  
+-- RETRI CONFIGURATION  
+local libPath = "/sdcard/c.so"  
+local state_Retri = false  
+local native_SetRetri = package.loadlib(libPath, "SetAutoRetriLord")
+
+function AnonymousPatch(lib, offset, hex)  
+local ranges = gg.getRangesList(lib)  
+if #ranges == 0 then gg.toast(lib.." missing") return end  
+local start = ranges[1].start  
+local t = {}  
+local i = 0  
+for h in string.gmatch(hex, "%x+") do  
+if #h == 2 then  
+table.insert(t, {address=start + offset + i, flags=4, value=h.."h"})  
+i = i + 1  
+end  
+end  
+gg.setValues(t)  
+end
+
+function setMemoryValue(address,flags,value)gg.setValues({{address=address,flags=flags,value=value}})end  
+function applyPatch(library,offset,edit,type)local ranges=gg.getRangesList(library)if #ranges>0 then setMemoryValue(ranges[1].start+offset,type,edit)else print("Library not found!")end end  
+function setValues(address,flags,value)setMemoryValue(address,flags,value)end  
+local HexPatches = {}  
+function HexPatches.PUSSY(Lib,Offset,Edit,Type)  
+local Ranges = gg.getRangesList(Lib)  
+local v = {}  
+v[1] = {}  
+v[1].address = Ranges[1].start + Offset  
+v[1].flags = Type  
+v[1].value = Edit  
+v[1].freeze = true  
+gg.setValues(v)  
+end
+
+function setvalue(address,flags,value) local tt={} tt[1]={} tt[1].address=address tt[1].flags=flags tt[1].value=value gg.setValues(tt) end
+
+--------------------------------------------------  
+-- MAIN MENU & UTILITIES  
+--------------------------------------------------  
+function home()  
+local retriStatus = state_Retri and " [ON]" or " [OFF]"  
+menu = gg.choice({  
+"Memory Bypass Lobby",  
+"Features",  
+"Auto Retri Lord/Turtle" .. retriStatus,  
+"OFF Hp Lord Turtle When Victory Or Defeat",  
+"Exit"  
+}, nil, (os.date("Owner KAMETHOD  
+Game | Mobile Legends | Version 64 Bit..    
+Date And Time | %A %d %B %Y %H:%M%p ")))  
+if menu == 1 then A1() end  
+if menu == 2 then A2() end  
+if menu == 3 then toggleRetri() end  
+if menu == 4 then Hp1() end  
+if menu == 5 then exitScript()  
+end  
+end
+
+function toggleRetri()  
+if not native_SetRetri then  
+gg.alert("❌ Could not find SetAutoRetriLord in c.so  
+Check your /sdcard/ folder!")  
+return  
+end  
+state_Retri = not state_Retri  
+native_SetRetri(state_Retri)  
+gg.toast("Auto Retri Lord: " .. (state_Retri and "ON" or "OFF"))  
+end
+
+function A1()  
+gg.setRanges(gg.REGION_ANONYMOUS)  
+gg.searchNumber(":Report", gg.TYPE_BYTE, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(10000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("0", gg.TYPE_BYTE)  
+gg.clearResults()  
+gg.setRanges(gg.REGION_ANONYMOUS)  
+gg.searchNumber(":report", gg.TYPE_BYTE, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(10000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("0", gg.TYPE_BYTE)  
+gg.clearResults()  
+gg.setRanges(gg.REGION_ANONYMOUS)  
+gg.searchNumber(":reported", gg.TYPE_BYTE, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(10000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("0", gg.TYPE_BYTE)  
+gg.clearResults()  
+gg.searchNumber(":disconnect", gg.TYPE_BYTE, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(10000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("0", gg.TYPE_BYTE)  
+gg.clearResults()  
+gg.searchNumber(":disconnected", gg.TYPE_BYTE, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(10000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("0", gg.TYPE_BYTE)  
+gg.clearResults()  
+gg.searchNumber(":Clear", gg.TYPE_BYTE, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(10000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("0", gg.TYPE_BYTE)  
+gg.clearResults()  
+gg.searchNumber(":Logs", gg.TYPE_BYTE, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(10000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("0", gg.TYPE_BYTE)  
+gg.clearResults()  
+gg.setRanges(gg.REGION_ANONYMOUS)  
+gg.searchNumber(":libcsharp", gg.TYPE_BYTE, figure(false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(10000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("0", gg.TYPE_BYTE)  
+gg.clearResults()  
+gg.searchNumber(":libcsharp.so", gg.TYPE_BYTE, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(10000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("0", gg.TYPE_BYTE)  
+gg.clearResults()  
+gg.searchNumber(":liblogic.so", gg.TYPE_BYTE, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(10000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("0", gg.TYPE_BYTE)  
+gg.clearResults()  
+gg.searchNumber(":liblogic", gg.TYPE_BYTE, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(10000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("0", gg.TYPE_BYTE)  
+gg.clearResults()  
+gg.alert("Disable Memory Bypass")  
+end
+
+--------------------------------------------------  
+-- FEATURES MENU  
+--------------------------------------------------  
+function A2()  
+choices = gg.multiChoice({  
+"MapHack No Icon",  
+"Advance Enemy HeroLock",  
+"[NEW] Drone View ×2", -- Updated drone function  
+"No Grass Only",  
+"No Grass | Black Hero",  
+"Large Hp Lord Turtle Buff",  
+"Green Hero In Grass ",  
+"White Hero In Grass",  
+"Adjustable Map Icon Size",  
+"Esp Turret Attack",  
+"OneHit Layla  
+AI Only",  
+"White Grass",  
+"Show HP",  
+"Back"  
+}, nil, (os.date("Owner </>WDEVINE  
+Game | Mobile Legends | Version 64 Bit..    
+Date And Time | %A %d %B %Y %H:%M%p ")))  
+if choices == nil then return end  
+if choices[1] then map() end  
+if choices[2] then enemy() end  
+if choices[3] then drone() end -- Updated drone  
+if choices[4] then grass1() end  
+if choices[5] then grass2() end  
+if choices[6] then onoff() end  
+if choices[7] then green() end  
+if choices[8] then white() end  
+if choices[9] then icon() end  
+if choices[10] then esp() end  
+if choices[11] then layla() end  
+if choices[12] then white_grass() end  
+if choices[13] then showhp() end  
+if choices[14] then home() end  
+end
+
+--------------------------------------------------  
+-- UPDATED DRONE VIEW ×2  
+--------------------------------------------------  
+function drone()  
+gg.clearResults()  
+gg.setRanges(gg.REGION_ANONYMOUS)
+
+gg.searchNumber('1089806008;-1053839852;1089722122', gg.TYPE_DWORD)  
+gg.searchNumber('1089806008', gg.TYPE_DWORD)  
+local results = gg.getResults(10)  
+if #results > 0 then  
+gg.editAll('1094506008', gg.TYPE_DWORD)  
+end  
+gg.clearResults()
+
+gg.searchNumber('1094506008;-1053839852;1089722122', gg.TYPE_DWORD)  
+gg.searchNumber('-1053839852', gg.TYPE_DWORD)  
+results = gg.getResults(10)  
+if #results > 0 then  
+gg.editAll('-1048839852', gg.TYPE_DWORD)  
+end  
+gg.clearResults()
+
+gg.searchNumber('1094506008;-1048839852;1089722122', gg.TYPE_DWORD)  
+gg.searchNumber('1089722122', gg.TYPE_DWORD)  
+results = gg.getResults(10)  
+if #results > 0 then  
+gg.editAll('1094522122', gg.TYPE_DWORD)  
+end  
+gg.clearResults()
+
+gg.searchNumber('-1057677640;-1057761526;1110143140', gg.TYPE_DWORD)  
+gg.searchNumber('-1057677640', gg.TYPE_DWORD)  
+results = gg.getResults(10)  
+if #results > 0 then  
+gg.editAll('-1053577640', gg.TYPE_DWORD)  
+end  
+gg.clearResults()
+
+gg.searchNumber('-1053577640;-1057761526;1110143140', gg.TYPE_DWORD)  
+gg.searchNumber('-1057761526', gg.TYPE_DWORD)  
+results = gg.getResults(10)  
+if #results > 0 then  
+gg.editAll('-1054071526', gg.TYPE_DWORD)  
+end  
+gg.clearResults()
+
+gg.toast('✅ Drone View ×2 Activated')  
+end
+
+--------------------------------------------------  
+-- UPDATED MAPHACK NO ICON  
+--------------------------------------------------  
+function map()  
+gg.setRanges(gg.REGION_ANONYMOUS)  
+gg.clearResults()
+
+gg.searchNumber("98784247822;47244640279;4510805388492275723", gg.TYPE_QWORD)  
+gg.refineNumber("98784247822", gg.TYPE_QWORD)  
+local results = gg.getResults(100)  
+if #results > 0 then  
+gg.editAll("98784247823", gg.TYPE_QWORD)  
+else  
+gg.clearResults()  
+gg.searchNumber(";47,244,640,279;4,510,805,388,492,275,723", gg.TYPE_QWORD)  
+gg.refineNumber("47,244,640,279", gg.TYPE_QWORD)  
+results = gg.getResults(100)  
+if #results > 0 then  
+gg.editAll("47,244,640,280", gg.TYPE_QWORD)  
+end  
+end  
+gg.clearResults()  
+gg.toest("✅ MapHack (No Icons) ON")  
+end
+
+--------------------------------------------------  
+-- OTHER FEATURE FUNCTIONS (unchanged)  
+--------------------------------------------------  
+function enemy()  
+gg.setRanges(gg.REGION_ANONYMOUS)  
+gg.searchNumber("8.0E;1.5e-323E;2.47e-321E;5.93e-322E;6.0e-322E", gg.TYPE_DOUBLE, false, gg.SIGN_EQUAL, 0, -1, 0)  
+gg.processResume()  
+gg.refineNumber("8", gg.TYPE_DOUBLE, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(10, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("15", gg.TYPE_DOUBLE)  
+gg.clearResults()  
+gg.toast("Enemy Detector On")  
+end
+
+function grass1()  
+gg.setRanges(gg.REGION_C_ALLOC)  
+gg.searchNumber("1.0;256.0;20.0:281", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+gg.processResume()  
+gg.refineNumber("1", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(99, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("0", gg.TYPE_FLOAT)  
+gg.processResume()  
+gg.clearResults()  
+gg.setRanges(gg.REGION_C_ALLOC)  
+gg.searchNumber("1.0F;0.46000000834F;0.30000001192F;0.20000000298F", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+gg.processResume()  
+gg.refineNumber("1", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(9999, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("0", gg.TYPE_FLOAT)  
+gg.toast"No Grass Working Smooth Graphics and High"  
+end
+
+function grass2()  
+gg.setRanges(gg.REGION_C_ALLOC)  
+gg.searchNumber("1.0;2.1019477e-44:25", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+gg.refineNumber("1", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(5000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("2", gg.TYPE_FLOAT)  
+gg.processResume()  
+gg.clearResults()  
+gg.toast"No Grass Black Body "  
+end
+
+function Hp1()  
+gg.setRanges(gg.REGION_ANONYMOUS)  
+gg.searchNumber("3.0F;0.85000002384F;0.69999998808F;1.62550622e-43F", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+gg.refineNumber("3", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults5000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("1", gg.TYPE_FLOAT)  
+local t = gg.getResults(5000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.addListItems(t)  
+t = nil  
+gg.toast"Large HP Lord Turtle Buff OFF"  
+end
+
+function onoff()  
+gg.setRanges(gg.REGION_ANONYMOUS)  
+gg.searchNumber("1.0F;0.85000002384F;0.69999998808F;1.62550622e-43F", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+gg.refineNumber("1", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(5000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("3", gg.TYPE_FLOAT)  
+local t = gg.getResults(5000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.addListItems(t)  
+t = nil  
+gg.toast"Large HP Lord Turtle Buff On"  
+end
+
+function green()  
+gg.setRanges(gg.REGION_VIDEO)  
+gg.searchNumber("3.5F;0.5F", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+gg.refineNumber("3.5", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(500, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("13", gg.TYPE_FLOAT)  
+gg.processResume()  
+gg.clearResults()  
+gg.toast"Green Hero"  
+end
+
+function white()  
+gg.setRanges(gg.REGION_C_ALLOC)  
+gg.searchNumber("1.0;0.00019685877;0.00021969635:7465", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+gg.refineNumber("1", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(1000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("9", gg.TYPE_FLOAT)  
+gg.processResume()  
+gg.clearResults()  
+gg.toast"White body in Grass"  
+end
+
+function icon()  
+gg.setRanges(gg.REGION_C_ALLOC)  
+gg.searchNumber("1.0F;0.00312500005F;1.61424005032F", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+gg.refineNumber("1", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(100, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("1.3", gg.TYPE_FLOAT)  
+gg.processResume()  
+gg.clearResults()  
+gg.toast"Icon Map Adjustable"  
+end
+
+function esp()  
+gg.setRanges(gg.REGION_ANONYMOUS)  
+gg.searchNumber("1.0F;4.20389539e-45F;-1.0F;1.62550622e-43F", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+gg.refineNumber("1", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(5000, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("10", gg.TYPE_FLOAT)  
+gg.processResume()  
+gg.clearResults()  
+gg.toast"Esp Turret Attack"  
+end
+
+function layla()  
+gg.setRanges(gg.REGION_ANONYMOUS)  
+gg.searchNumber("240;133;2250", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)  
+gg.refineNumber("133", gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(500, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("999999", gg.TYPE_DWORD)  
+local t = gg.getResults(500, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.addListItems(t)  
+t = nil  
+gg.clearResults()  
+gg.toast"Layla onehit"  
+end
+
+function white_grass()  
+gg.setRanges(gg.REGION_VIDEO)  
+gg.clearResults()  
+gg.searchNumber("2.0F;-1.0F;1.0F", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+gg.processResume()  
+gg.refineNumber("2", gg.TYPE_FLOAT, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(999, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("9", gg.TYPE_FLOAT)  
+gg.processResume()  
+gg.clearResults()  
+gg.toast"White Grass"  
+end
+
+function showhp()  
+gg.setRanges(gg.REGION_ANONYMOUS)  
+gg.searchNumber("45.0E;5.7e-322E", gg.TYPE_DOUBLE, false, gg.SIGN_EQUAL, 0, -1, 0)  
+gg.processResume()  
+gg.refineNumber("45", gg.TYPE_DOUBLE, false, gg.SIGN_EQUAL, 0, -1, 0)  
+revert = gg.getResults(999, nil, nil, nil, nil, nil, nil, nil, nil)  
+gg.editAll("50", gg.TYPE_DOUBLE)  
+gg.processResume()  
+gg.clearResults()  
+gg.toast"Show HP Activate"  
+end
+
+--------------------------------------------------  
+-- EXIT  
+--------------------------------------------------  
+function exitScript()  
+gg.toast("Exiting Script...")  
+os.exit()  
+end
+
+--------------------------------------------------  
+-- MAIN LOOP  
+--------------------------------------------------  
+while true do  
+if gg.isVisible(true) then  
+gg.setVisible(false)  
+home()  
+end  
+gg.sleep(100)  
+end  
